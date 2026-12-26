@@ -1,0 +1,8 @@
+import {useState,useEffect} from 'react'
+import {motion,AnimatePresence} from 'framer-motion'
+import {shots,onError,img} from '../data/data'
+export default function Gallery({filters=true,only}){const [f,setF]=useState('All');const [open,setOpen]=useState(null)
+const list=shots.filter(s=>only?s.cat===only:f==='All'||s.cat===f)
+useEffect(()=>{const k=e=>e.key==='Escape'&&setOpen(null);addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[])
+return <>{filters&&<div className="chips">{['All',...new Set(shots.map(s=>s.cat))].map(c=><button key={c} className={c===f?'on':''} onClick={()=>setF(c)}>{c}</button>)}</div>}<div className="grid mosaic"><AnimatePresence mode="popLayout">{list.map(s=><motion.button layout initial={{opacity:0,scale:.9}} animate={{opacity:1,scale:1}} exit={{opacity:0}} className="tile" key={s.src} onClick={()=>setOpen(s)}><img src={s.src} onError={onError} alt={s.cat} loading="lazy"/></motion.button>)}</AnimatePresence></div>{open&&<div className="lightbox" role="dialog" onClick={()=>setOpen(null)}><img src={open.src} onError={onError} alt={open.cat}/><button className="btn">Close</button></div>}</>}
+export function BeforeAfter(){const [v,set]=useState(50);return <figure className="ba"><div><img src={img.makeup} onError={onError} alt="After"/><img className="before" src={img.makeup} onError={onError} alt="Before" style={{clipPath:`inset(0 ${100-v}% 0 0)`}}/><i style={{left:v+'%'}}/></div><input type="range" aria-label="Compare before and after" value={v} onChange={e=>set(+e.target.value)}/><figcaption>Illustrative preview: before (left), after (right)</figcaption></figure>}

@@ -1,0 +1,25 @@
+.loader,.curtain{position:fixed;inset:0;background:var(--pink);pointer-events:none}.loader{z-index:100;display:grid;place-items:center;font:700 3rem 'Cormorant Garamond',serif}.curtain{z-index:15;transform-origin:top}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}.w>span{display:inline-block}
+.hero{min-height:88vh;max-width:1280px}.hero h1{font-size:clamp(3rem,8vw,7rem);line-height:1}
+.collage{position:relative;height:600px}.frame{overflow:hidden}.frame img{width:100%;height:116%;margin-top:-8%;object-fit:cover}
+.big{position:absolute;inset:0 12% 6% 8%;border-radius:400px 400px 8px 8px;border:1px solid var(--rose)}.small{position:absolute;right:0;bottom:0;width:42%;height:42%;border:8px solid var(--cream);border-radius:200px 200px 8px 8px}
+.ring{position:absolute;width:130px;height:130px;border:1px solid var(--gold);border-radius:50%;top:10%;left:0;animation:float 7s ease-in-out infinite;pointer-events:none}@keyframes float{50%{translate:14px 24px}}
+.cue{display:block;width:max-content;margin-top:48px}.cue:after{content:'';display:block;width:1px;height:46px;margin:6px auto;background:var(--rose);animation:float 2s infinite}
+.ribbon{overflow:hidden;white-space:nowrap;padding:14px 0}.ribbon>div{display:flex;width:max-content;animation:run 30s linear infinite}@keyframes run{to{transform:translateX(-50%)}}
+.overlap{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;text-align:left;padding-block:100px}.overlap h2{text-align:left}.pics{position:relative;height:520px}.pics .frame{position:absolute;width:68%;height:75%;left:0;top:0}.pics .frame.on{left:auto;top:auto;right:0;bottom:0;width:55%;height:60%;border:8px solid var(--cream)}
+.stats{display:flex;flex-wrap:wrap;justify-content:space-around;border-block:1px solid var(--gold);background:linear-gradient(90deg,#fff,#e8a0b533,#fff);text-align:center}.stats b{display:block;font:700 4rem 'Cormorant Garamond',serif;color:var(--rose)}
+.menu{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;margin-bottom:28px}.row-svc{display:flex;align-items:center;gap:16px;padding:20px 8px;border-bottom:1px solid var(--gold);text-decoration:none;font:500 1.7rem 'Cormorant Garamond',serif;text-align:left;transition:padding .4s,background .4s}.row-svc.on{padding-left:24px;background:#fff}.row-svc span{flex:1}.row-svc img{display:none;width:56px;height:56px;object-fit:cover;border-radius:50%}
+.preview{width:100%;height:470px;object-fit:cover;border-radius:12px 200px;animation:fade .6s}@keyframes fade{from{opacity:0;scale:1.05}}
+.bridal{position:relative;overflow:hidden;min-height:560px;display:flex;align-items:flex-end}.bridal>img{position:absolute;width:100%;height:118%;top:-9%;object-fit:cover}.bridal>div{position:relative;background:var(--cream);padding:40px;max-width:600px;border-radius:0 160px 0 0}
+.cta{text-align:center;padding:90px 20px;background:linear-gradient(120deg,#e8a0b5,#fff8f0,#d8b779,#e8a0b5);background-size:300% 300%;animation:shift 14s ease infinite}@keyframes shift{50%{background-position:100% 100%}}
+.banner{position:relative;overflow:hidden;padding-block:100px 40px}.banner h1{font-size:clamp(2.8rem,8vw,6rem)}
+.card{transition:translate .35s,box-shadow .35s}.card:hover{translate:0 -8px;box-shadow:0 22px 44px #b76e7944}.card>a{display:block;overflow:hidden}.card img{transition:scale .6s}.card:hover img{scale:1.04}
+.offer:nth-child(3n+1){background:linear-gradient(140deg,#e8a0b5,#fff);border-radius:120px 14px}.offer h3{font-size:2.1rem}
+.center:nth-child(even){margin-top:40px}
+.mosaic .tile:nth-child(4n+1){border-radius:200px 200px 12px 12px}
+nav a:not(.btn){background:linear-gradient(var(--rose),var(--rose)) 0 100%/0 2px no-repeat;transition:background-size .35s}nav a:not(.btn):hover,nav a.active:not(.btn){background-size:100% 2px}nav a.active:not(.btn){border:0}
+.btn:active{scale:.96}input,select,textarea{transition:box-shadow .3s}input:focus,select:focus,textarea:focus{box-shadow:0 0 0 5px #e8a0b555}
+@media(max-width:1050px){nav{display:flex;visibility:hidden;opacity:0;translate:0 -12px;transition:.35s}nav.open{visibility:visible;opacity:1;translate:none}}
+@media(max-width:760px){.overlap,.menu{grid-template-columns:1fr}.collage{height:440px}.pics{height:380px}.preview{display:none}.row-svc{font-size:1.3rem}.row-svc img{display:block}.center:nth-child(even){margin-top:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(max-width:760px){.cue{margin-inline:auto}}

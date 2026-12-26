@@ -1,0 +1,4 @@
+import {Link} from 'react-router-dom'
+import {img,onError} from '../data/data'
+import Split from './Split'
+export default function Hero(){return <section className="hero"><div><Split as="h1" text="Come as you are. Leave glowing." delay={1.4}/><p>Hair, skin, nails and bridal artistry in a calm, rose-tinted studio.</p><Link className="btn" to="/book">Book appointment</Link> <Link className="btn ghost" to="/services">See services</Link><a className="cue" href="#story">Scroll</a></div><div className="collage"><div className="frame big reveal"><img className="par" src={img.bride} onError={onError} alt="Bridal beauty portrait"/></div><div className="frame small reveal"><img className="par" src={img.makeup} onError={onError} alt="Makeup application"/></div><span className="ring"/></div></section>}

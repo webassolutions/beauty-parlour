@@ -1,0 +1,11 @@
+import {createRoot} from 'react-dom/client'
+import {BrowserRouter} from 'react-router-dom'
+import {MotionConfig} from 'framer-motion'
+import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+import WhatsAppButton from './components/WhatsAppButton'
+import AppRoutes from './routes/AppRoutes'
+import Fx from './components/Fx'
+import './styles/main.css'
+import './styles/fx.css'
+createRoot(document.getElementById('root')).render(<BrowserRouter><MotionConfig reducedMotion="user"><Navbar/><AppRoutes/><Footer/><WhatsAppButton/><Fx/></MotionConfig></BrowserRouter>)

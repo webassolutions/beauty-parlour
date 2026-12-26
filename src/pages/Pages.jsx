@@ -1,0 +1,39 @@
+import {useState} from 'react'
+import {Link,useParams} from 'react-router-dom'
+import * as D from '../data/data'
+import Hero from '../components/Hero'
+import ServiceCard from '../components/ServiceCard'
+import OfferCard from '../components/OfferCard'
+import TeamCard from '../components/TeamCard'
+import Testimonial from '../components/Testimonial'
+import Gallery,{BeforeAfter} from '../components/Gallery'
+import Split from '../components/Split'
+import AppointmentForm from '../components/AppointmentForm'
+const S=({t,children})=><section><Split text={t}/>{children}</section>
+const Page=({t,children})=><><div className="banner"><Split as="h1" text={t} delay={.3}/><i className="ring"/></div>{children}</>
+const Cards=({list})=><div className="grid">{list.map(s=><ServiceCard key={s.id} s={s}/>)}</div>
+const pick=(...n)=>n.map(x=>D.services.find(s=>s.name===x))
+const Offers_=({n=6})=><div className="grid">{D.offers.slice(0,n).map(o=><OfferCard key={o[0]} o={o}/>)}</div>
+const Team_=()=><div className="grid">{D.team.map(m=><TeamCard key={m.name} m={m}/>)}</div>
+const Packs=({keys})=><div className="grid">{keys.map(k=><div className="card" key={k}><h3>{k}</h3>{D.packages[k].map(([n,p])=><p className="row" key={n}><span>{n}</span><b>₹{p}</b></p>)}</div>)}</div>
+const Why=()=><S t="Why clients trust us"><div className="grid">{[['Clean, always','Tools sanitised between every client.'],['Honest advice','We suggest only what suits you.'],['Clear prices','Starting prices are listed up front.']].map(([a,b])=><div className="card" key={a}><h3>{a}</h3><p>{b}</p></div>)}</div></S>
+const Pic=({k,alt,c=''})=><div className={'frame reveal '+c}><img className="par" src={D.img[k]} onError={D.onError} alt={alt} loading="lazy"/></div>
+export const Home=()=>{const [on,set]=useState(0);const menu=pick('Hair Spa','Hydra Facial','HD Bridal Makeup','Keratin Treatment','Nail Extensions');return <><Hero/><div className="ribbon"><div>{[0,1].map(i=><span key={i} aria-hidden={i===1}>Festive Glow: 20% off facials and D-Tan ✦ Bridal Bliss at ₹19,999 ✦ Rose Membership: 10% off all year ✦ </span>)}</div></div>
+<section id="story" className="overlap"><div className="pics"><Pic k="salon" alt="Salon interior"/><Pic k="skin" alt="Facial treatment" c="on"/></div><div><Split text="Unhurried beauty, made personal"/><p>Every visit to Rose Aura starts with a conversation.</p><Link className="btn" to="/about">Read our story</Link></div></section>
+<div className="stats">{[[D.services.length,'services'],[D.categories.length,'care categories'],[D.team.length,'specialists'],[6,'days open a week']].map(([n,l])=><p key={l}><b data-count>{n}</b>{l}</p>)}</div>
+<S t="Loved services"><div className="menu"><div>{menu.map((m,i)=><Link key={m.id} to={'/services/'+m.id} className={'row-svc'+(i===on?' on':'')} onMouseEnter={()=>set(i)} onFocus={()=>set(i)}><img src={m.img} onError={D.onError} alt=""/><span>{m.name}</span><b>₹{m.price}</b></Link>)}</div><img key={on} className="preview" src={menu[on].img} onError={D.onError} alt={menu[on].name}/></div><Link className="btn" to="/services">View all services</Link></S>
+<div className="bridal"><img className="par" src={D.img.bride} onError={D.onError} alt="Bride" loading="lazy"/><div><Split text="Your wedding morning, beautifully calm"/><Link className="btn" to="/bridal">Enter the bridal studio</Link></div></div>
+<S t="Bridal packages"><Packs keys={['Bridal packages']}/></S><S t="Offers this season"><Offers_ n={3}/></S><S t="Meet our experts"><Team_/></S><S t="Before and after"><BeforeAfter/></S><S t="Kind words"><Testimonial/></S><Why/><S t="From our gallery"><Gallery filters={false}/></S>
+<div className="cta"><Split text="Save your place in the chair"/><p>{D.contact.hours}</p><Link className="btn" to="/book">Book appointment</Link> <Link className="btn ghost" to="/contact">Contact us</Link></div></>}
+export const About=()=><Page t="About us"><S t="Our story"><p>Rose Aura began as a two-chair studio with one idea: beauty care should feel unhurried. Today our team looks after everyday grooming and wedding mornings alike.</p></S><S t="Mission and vision"><p>Our mission is skilled, hygienic care at clear prices. Our vision is to be the salon families return to for every celebration.</p></S><S t="Our philosophy"><p>Enhance, never mask. Your features lead and our work follows.</p></S><S t="Our team"><Team_/></S><Why/></Page>
+export const Services=()=>{const [q,sq]=useState('');const [c,sc]=useState('All');const l=D.services.filter(s=>(c==='All'||s.cat===c)&&s.name.toLowerCase().includes(q.toLowerCase()));return <Page t="Our services"><section><input className="search" placeholder="Search services" aria-label="Search services" value={q} onChange={e=>sq(e.target.value)}/><div className="chips">{['All',...D.categories].map(x=><button key={x} className={x===c?'on':''} onClick={()=>sc(x)}>{x}</button>)}</div>{l.length?<Cards list={l}/>:<p>No services match. Try a shorter word or choose All.</p>}</section></Page>}
+export const Detail=()=>{const {id}=useParams();const s=D.services.find(x=>x.id===id);if(!s)return <NotFound/>;return <Page t={s.name}><section className="split"><img className="arch" src={s.img} onError={D.onError} alt={s.name}/><div><p>{s.desc} Your {s.name.toLowerCase()} session begins with a short consultation.</p><h3>Benefits and features</h3><ul>{s.benefits.map(b=><li key={b}>{b}</li>)}</ul><p className="price">From ₹{s.price} · {s.mins} minutes</p><Link className="btn" to={'/book?service='+s.id}>Book appointment</Link></div></section><S t="Related services"><Cards list={D.services.filter(x=>x.cat===s.cat&&x.id!==id).slice(0,3)}/></S></Page>}
+export const Bridal=()=><Page t="Bridal studio"><S t="Wedding, engagement and reception looks"><Cards list={pick('Bridal Makeup','HD Bridal Makeup','Engagement Makeup','Reception Makeup')}/></S><S t="Portfolio and HD looks"><Gallery filters={false} only="Bridal"/></S><S t="Before and after"><BeforeAfter/></S><S t="Packages"><Packs keys={['Bridal packages']}/></S></Page>
+export const Prices=()=><Page t="Price list"><section className="grid">{D.categories.map(c=><div className="card" key={c}><h3>{c}</h3>{D.services.filter(s=>s.cat===c).map(s=><p className="row" key={s.id}><span>{s.name}</span><b>₹{s.price}</b></p>)}</div>)}</section><S t="Packages"><Packs keys={Object.keys(D.packages)}/></S></Page>
+export const GalleryPage=()=><Page t="Gallery"><section><Gallery/></section><S t="Before and after"><BeforeAfter/></S></Page>
+export const Offers=()=><Page t="Offers and packages"><section><Offers_/></section></Page>
+export const Team=()=><Page t="Our team"><section><Team_/></section></Page>
+export const Book=()=><Page t="Book an appointment"><section className="narrow"><AppointmentForm/></section></Page>
+export const Contact=()=>{const [ok,set]=useState(false);const c=D.contact;return <Page t="Contact us"><section className="split"><div><p>{c.address}<br/>{c.phone}<br/>{c.email}<br/>{c.hours}</p><a className="btn" href={'https://wa.me/'+c.wa} target="_blank" rel="noreferrer">Chat on WhatsApp</a></div><form className="card form" onSubmit={e=>{e.preventDefault();set(true);e.target.reset()}}><label>Name<input required/></label><label>Email<input type="email" required/></label><label>Message<textarea required/></label><button className="btn">Send message</button>{ok&&<p role="status">Demo only: your message was not sent.</p>}</form></section><section><iframe title="Map" loading="lazy" src={'https://maps.google.com/maps?output=embed&q='+encodeURIComponent(c.address)}/></section></Page>}
+export const FAQ=()=><Page t="Questions and policies"><section className="narrow">{D.faqs.map(([k,q,a])=><details className="card" key={q}><summary>{k}: {q}</summary><p>{a}</p></details>)}</section></Page>
+export const NotFound=()=><Page t="Page not found"><section><Link className="btn" to="/">Go to home</Link></section></Page>
